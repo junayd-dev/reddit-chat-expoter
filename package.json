@@ -1,0 +1,8 @@
+{
+  "name": "reddit-chat-exporter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Developer-only: lets you run the automated tests with `npm test`. Browsers do not use this file.",
+  "scripts": { "test": "node --test --test-timeout=20000 tests/*.test.js" }
+}
