@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reddit Chat Exporter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Reddit Chat Exporter</h1>
+    <a id="popout" href="#" title="Popups close when you click elsewhere. A tab does not.">Open in a tab</a>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <section aria-labelledby="h1">
+    <h2 id="h1">Reddit connection</h2>
+    <p id="conn" class="conn" role="status"><span id="dot" class="dot" aria-hidden="true"></span><span id="conn-text"></span></p>
+    <div id="perm-box" class="notice" hidden>
+      <span>Firefox/Chrome has not allowed access to Reddit yet.</span>
+      <button id="btn-grant" class="btn primary" type="button">Allow access</button>
+    </div>
+    <button id="btn-open" class="btn" type="button">Open Reddit Chat</button>
+    <p id="diag" class="hint"></p>
+  </section>
+
+  <section aria-labelledby="h2">
+    <h2 id="h2">Conversation</h2>
+    <div class="row">
+      <button id="btn-detect" class="btn" type="button">Detect current chat</button>
+      <button id="btn-load" class="btn" type="button">Load conversations</button>
+    </div>
+    <label class="field">
+      <span class="sr-only">Conversation</span>
+      <select id="chat" disabled><option>No conversations loaded</option></select>
+    </label>
+    <p id="detect-msg" class="hint"></p>
+  </section>
+
+  <section aria-labelledby="h3">
+    <h2 id="h3">Names (used in the exported files)</h2>
+    <div class="row names">
+      <label>You<input id="name-user" type="text" placeholder="auto" autocomplete="off"></label>
+      <label>Other person / character<input id="name-char" type="text" placeholder="auto" autocomplete="off"></label>
+    </div>
+  </section>
+
+  <section aria-labelledby="h4">
+    <h2 id="h4">Export</h2>
+    <div class="row">
+      <button id="btn-latest" class="btn" type="button" disabled>Export latest messages</button>
+      <button id="btn-entire" class="btn primary" type="button" disabled>Export entire accessible chat</button>
+    </div>
+    <button id="btn-stop" class="btn danger" type="button" hidden>Stop export</button>
+    <div id="progress-wrap" hidden>
+      <progress id="bar" aria-label="Export progress"></progress>
+      <p id="progress-text" class="hint" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="result" aria-labelledby="h5" hidden>
+    <h2 id="h5">Result</h2>
+    <p id="status" class="status"></p>
+    <p id="stats" class="hint"></p>
+    <details id="preview-wrap">
+      <summary>Preview conversation</summary>
+      <ol id="preview" class="preview"></ol>
+    </details>
+    <div class="row three">
+      <button id="dl-jsonl" class="btn primary" type="button">Download JSONL</button>
+      <button id="dl-json" class="btn" type="button">Download JSON</button>
+      <button id="dl-txt" class="btn" type="button">Download TXT</button>
+    </div>
+    <p class="hint">JSONL is the SillyTavern chat file. Import it from the character's chat menu.</p>
+  </section>
+
+  <details class="adv">
+    <summary>Troubleshooting</summary>
+    <pre id="diag-pre" tabindex="0"></pre>
+    <button id="btn-copy" class="btn" type="button">Copy details</button>
+  </details>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
